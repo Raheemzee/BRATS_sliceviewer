@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MPR Viewer</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white">
+
+<div class="flex h-screen">
+
+<!-- Sidebar -->
+<div class="w-64 p-4 bg-gray-900 space-y-3">
+
+    <input type="file" id="fileInput" multiple>
+
+    <button onclick="upload()" class="w-full bg-blue-500 p-2">Upload</button>
+
+    <button onclick="togglePlay()" class="w-full bg-green-500 p-2">Play / Pause</button>
+
+    <button onclick="downloadSlice('axial')" class="w-full bg-purple-500 p-2">Download Axial</button>
+    <button onclick="downloadSlice('sagittal')" class="w-full bg-purple-500 p-2">Download Sagittal</button>
+    <button onclick="downloadSlice('coronal')" class="w-full bg-purple-500 p-2">Download Coronal</button>
+
+    <label>
+        <input type="checkbox" id="toggleSeg" checked onchange="toggleSeg()">
+        Show Tumor
+    </label>
+<p>
+    <label>Speed</label>
+    <input type="range" id="speed" min="50" max="1000" value="200">
+</p>
+
+<p>
+    <label>Brightness</label>
+    <input type="range" id="brightness" min="50" max="200" value="100" oninput="updateBrightness()">
+</p>
+
+</div>
+
+<!-- Views -->
+<div class="flex flex-1">
+
+    <img id="axialImg" class="w-1/3 object-contain">
+    <img id="sagittalImg" class="w-1/3 object-contain">
+    <img id="coronalImg" class="w-1/3 object-contain">
+
+</div>
+
+</div>
+
+<script src="/static/viewer.js"></script>
+</body>
+</html>
